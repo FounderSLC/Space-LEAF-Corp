@@ -1,0 +1,31 @@
+name: Documentation Update
+description: Request documentation additions or corrections.
+title: "[DOCS] "
+labels:
+  - documentation
+
+body:
+  - type: textarea
+    id: issue
+    attributes:
+      label: Documentation Gap
+    validations:
+      required: true
+
+  - type: textarea
+    id: recommendation
+    attributes:
+      label: Suggested Improvement
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Documentation Area
+      options:
+        - README
+        - Architecture
+        - API
+        - Security
+        - Operations
+        - Onboarding
+        - Compliance
