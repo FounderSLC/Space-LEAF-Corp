@@ -1,0 +1,46 @@
+name: Feature Request
+description: Suggest a new capability or enhancement.
+title: "[FEATURE] "
+labels:
+  - enhancement
+
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What problem are we trying to solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+
+  - type: textarea
+    id: value
+    attributes:
+      label: Business Value
+      description: Why is this worthwhile?
+
+  - type: textarea
+    id: risks
+    attributes:
+      label: Risks or Concerns
+
+  - type: checkboxes
+    id: stewardship
+    attributes:
+      label: Stewardship Review
+      options:
+        - label: Long-term maintainability considered
+        - label: Security impact considered
+        - label: Operational impact considered
