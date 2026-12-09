@@ -1,0 +1,27 @@
+name: Security Scan
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  secret-scan:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Search for Potential Secrets
+        run: |
+          echo "Scanning repository..."
+
+          grep -R -n \
+            -e "API_KEY" \
+            -e "SECRET" \
+            -e "PASSWORD" \
+            -e "TOKEN" \
+            . || true
