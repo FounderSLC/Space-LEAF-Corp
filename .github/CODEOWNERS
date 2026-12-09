@@ -1,0 +1,27 @@
+# ==================================================
+# Space LEAF Corp CODEOWNERS
+# ==================================================
+
+# Default owner for all files
+* @GuardianNinja
+
+# Documentation
+/docs/ @GuardianNinja
+
+# GitHub Governance
+/.github/ @GuardianNinja
+
+# Security Materials
+/security/ @GuardianNinja
+
+# Compliance Materials
+/compliance/ @GuardianNinja
+
+# Infrastructure
+/infrastructure/ @GuardianNinja
+
+# Source Code
+/src/ @GuardianNinja
+
+# Tests
+/tests/ @GuardianNinja
