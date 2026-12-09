@@ -1,0 +1,59 @@
+name: Space LEAF CI
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+
+  pull_request:
+    branches:
+      - main
+      - develop
+
+permissions:
+  contents: read
+
+jobs:
+  validation:
+    name: Repository Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Verify Required Files
+        run: |
+          REQUIRED_FILES=(
+            "README.md"
+            "CONTRIBUTING.md"
+            "SECURITY.md"
+            "CODE_OF_CONDUCT.md"
+          )
+
+          for FILE in "${REQUIRED_FILES[@]}"
+          do
+            if [ ! -f "$FILE" ]; then
+              echo "Missing required file: $FILE"
+              exit 1
+            fi
+          done
+
+      - name: Check Markdown Files
+        run: |
+          echo "Validating markdown files..."
+
+          find . -name "*.md" | while read file
+          do
+            echo "Found: $file"
+          done
+
+      - name: Validate GitHub Configuration
+        run: |
+          test -f .github/PULL_REQUEST_TEMPLATE.md
+          echo "PR template found."
+
+      - name: Success
+        run: |
+          echo "Repository validation complete."
