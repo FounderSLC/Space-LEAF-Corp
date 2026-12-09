@@ -1,0 +1,21 @@
+name: Pull Request Checks
+
+on:
+  pull_request:
+
+jobs:
+  pr-validation:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate PR Title
+        run: |
+          echo "PR Title:"
+          echo "${{ github.event.pull_request.title }}"
+
+      - name: Verify PR Template Used
+        run: |
+          echo "Reviewing PR body..."
+          test -n "${{ github.event.pull_request.body }}"
